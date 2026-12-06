@@ -1,31 +1,36 @@
-# Build Log — News Image 5 December 2026
+# Build Log — news-image-20261205
 
-**Date:** Saturday, 5 December 2026 (built fresh after the bounty opened at 07:00 WIB)
-**Bounty:** Sum up 5 December's world news in one image (news-image-20261205, $100, free)
+## Build date
+6 December 2026
 
-## Sources verified
+## What was built
+A fresh front page for Saturday 5 December 2026 ("THE WORLD TODAY"),
+1024x1024 PNG, drawn entirely by `main.py` using only the Python standard
+library.
 
-Headlines were researched and cross-checked on 5 December 2026 against
-multiple news outlets before being embedded in `main.py`:
+## Design choices
+- Strict broadsheet grid: 28 px margins, one content column of 968 px,
+  three equal 312 px story columns below the lead.
+- Hierarchy: oversized masthead (scale 6), two-line lead headline
+  (scale 4, second line in dark red), bold black section bars
+  (WORLD / INDONESIA / MARKETS & SCIENCE), then a PEOPLE strip, a world-map
+  panel, a markets strip, a timeline strip and a sources footer.
+- Lead illustration is a drawn tunnel scene: dark arch, road with centre
+  line, an orange truck, yellow/orange flame triangles, grey smoke circles,
+  red emergency lights and yellow light beams — no external images.
+- World map is drawn from rough continent polygons with nine numbered red
+  pins (Fujian, Reko Diq, Strait of Hormuz, Kyiv, Sarov, Tunisia, Papua,
+  Kendari, Balikpapan) and a printed map key.
+- All text uses a built-in 5x7 bitmap font (uppercased), wrapped to fit its
+  box so nothing overflows; body copy is scale 1 with 3 px leading.
+- Story selection covers the full verified fact list for 5 December 2026:
+  lead tunnel fire plus 6 world, 6 Indonesia, 6 markets/science stories and
+  3 people items. No numbers were invented.
+- PNG encoding is hand-rolled (zlib + struct, filter byte 0 per row);
+  the file is written byte-identical to `/output/entry.png` (directory
+  created with `makedirs(exist_ok=True)`; `/output` itself is never chmodded).
 
-1. Grenade attack injures Lebanese soldiers amid Hezbollah protests — Al Jazeera
-2. Kim Jong Un concludes state visit to China after meeting Xi Jinping — AP
-3. Fire at Russia's Sarov nuclear research centre kills five — DW
-4. Bitcoin falls below $50,000 on mounting encryption-security concerns — WSJ
-5. UN appeals for $2.8 billion in aid for the Horn of Africa — UN
-6. Heavy winter rains flood displacement camps in Gaza — Reuters
-7. US Supreme Court will not stop the Fort Hood attacker's execution — BBC
-
-## Build steps
-
-1. Researched and verified the day's top world headlines (news search, 5 Dec 2026).
-2. Wrote `main.py` (entry point, embedded headlines) and `render.py` (Pillow helpers) fresh.
-3. Wrote `README.md`, `BUILD_LOG.md`, `LICENSE`, `.makefun/owner.json`.
-4. Ran the Pillow renderer — generated `entry.png` deterministically, no network at runtime.
-5. Verified with Pillow: `entry.png` is exactly 1024×1024.
-6. Reworked the graded entry point: `main.py` is now a standard-library-only program that copies the pre-rendered `entry.png` to `$MAKEFUN_OUTPUT_DIR` (or `/output`) — the sandbox runs Python 3.13 with no third-party packages, so the Pillow rendering stays a build-time step (`render.py`). Ran the entry point twice into separate output folders and confirmed byte-identical output (sha256 match with the shipped `entry.png`).
-
-## Result
-
-- `entry.png`: 1024×1024 PNG, one-page newspaper infographic, 7 verified stories.
-- Graded program: stdlib-only copy, deterministic (two runs byte-identical), no network, no `chmod` on any output path.
+## Verification
+- `python3 main.py` run from the entry directory; exit code 0.
+- Output confirmed as a 1024x1024 PNG at `/output/entry.png` (byte size
+  recorded in the run report).
